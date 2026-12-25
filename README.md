@@ -1,0 +1,83 @@
+<img src="banner-panaderia.svg?v=1" alt="Cuánto vender, cuánto producir: ventas de una panadería" width="100%">
+
+![Power BI](https://img.shields.io/badge/Power%20BI-dashboard-2F4F46) ![DAX](https://img.shields.io/badge/DAX-medidas-2F4F46) ![Power Query](https://img.shields.io/badge/Power%20Query-limpieza-2F4F46) ![estado](https://img.shields.io/badge/estado-en%20curso-4B5563) [![portfolio](https://img.shields.io/badge/ver%20en%20el-portfolio-8FA89B)](https://soto-noelia.github.io/)
+
+Análisis de las ventas de una panadería francesa (2021–2022): cómo cambia la venta de los productos principales según el día de la semana, la época del año y los feriados, y cuánto convendría producir de cada uno.
+
+<!-- BORRADOR: reemplazar por la captura del tablero cuando esté cerrado -->
+![Tablero](dashboard.png)
+
+## `01` El problema
+
+En una panadería, producir de más es tirar mercadería y producir de menos es perder ventas. La cantidad que conviene hornear no es la misma un martes de enero que un domingo de agosto, ni para todos los productos.
+
+Armé este proyecto pensando en el trabajo de un puesto de análisis de datos, BI y automatización en una panadería: pasar de los tickets de venta a un tablero que sirva para decidir cuánto preparar, qué día y para qué hora.
+
+## `02` La pregunta
+
+**¿Cómo cambia la venta de los productos principales según el día de la semana, la época del año y los feriados, y cuánto convendría producir de cada uno?**
+
+## `03` Hallazgos
+
+- **Pocos productos explican casi toda la venta.** De 140 productos, los 10 principales son el 73% de las unidades. La traditional baguette sola es el 35%.
+- **El domingo es el día fuerte.** Se vende un 53% más que en un día promedio. El martes es el día más flojo.
+- **No todos los productos suben el domingo.** Las facturas (croissant, pain au chocolat, tartelette) duplican su venta. Los panes suben menos y el formule sandwich es el único que cae.
+- **Julio y agosto más que duplican a un mes normal.** Agosto vende unas 1.010 unidades por día, contra unas 450 de un mes típico.
+- **Los feriados que caen de lunes a viernes venden como un domingo o más** (entre 1,4 y 3,1 veces un día parecido). Los que caen en fin de semana no suman venta. La panadería solo cierra el 1 de enero.
+- **Cada producto tiene su horario.** Las facturas se venden sobre todo entre las 8 y las 10, el sandwich al mediodía y los panes entre las 10 y las 12, con una segunda tanda a la tarde. Entre las 14 y las 15 casi no hay ventas.
+- **Unidades e ingresos no cuentan la misma historia.** El formule sandwich es 8.º en unidades pero 2.º en ingresos.
+- **Los precios subieron de 2021 a 2022** en todos los productos principales (por ejemplo, la baguette pasó de 0,90 a 0,97 €).
+
+Todo esto describe lo que se **vendió**, no lo que se **pidió**: si un producto se agotaba, esa venta perdida no aparece en los datos.
+
+## `04` Datos
+
+- **Ventas:** *French Bakery Daily Sales* (Kaggle), [enlace al dataset](https://www.kaggle.com/datasets/matthieugimbert/french-bakery-daily-sales). <!-- BORRADOR: confirmar autor y link --> Una fila por producto y ticket, del 2 de enero de 2021 al 30 de septiembre de 2022.
+- **Feriados:** *Jours fériés en France*, zona Métropole, [data.gouv.fr](https://www.data.gouv.fr/fr/datasets/jours-feries-en-france/). Licence Ouverte.
+- 234.005 filas y 136.451 tickets. Comparé ambos números con los que informa Kaggle y coinciden.
+- El CSV de ventas no está en este repositorio por su licencia: se descarga desde el enlace.
+
+## `05` Cómo lo hice
+
+1. **Control:** carga en Power Query, tipos de dato puestos a mano (el punto decimal se leía como separador de miles) y verificación de totales.
+2. **Limpieza:** clasifiqué los registros en productos, servicios (COUPE, el corte del pan), códigos genéricos (DIVERS) y códigos inválidos, en lugar de borrarlos.
+3. **Análisis:** venta por día de la semana, mes, feriado y hora, con medidas en DAX (índices contra un día normal, promedio por día abierto).
+4. **Tablero:** un informe de 3 páginas con navegación propia, una página para cada uso:
+   - **Sales Overview** (gerencia): ingresos, unidades, tickets y ticket promedio.
+   - **Production Planning** (producción): cuánto preparar cada día del mes elegido y para qué hora.
+   - **Product Performance** (comercial): peso de cada producto, dependencia del domingo, ingresos y precios.
+5. **Revisión:** busqué el mejor argumento en contra de cada hallazgo y verifiqué los números con controles a mano.
+
+## `06` Decisiones de análisis
+
+- **Las anulaciones se dejan (venta neta).** Hay 1.295 filas con cantidad negativa (0,6% de las unidades): son correcciones que se cargan en el ticket siguiente.
+- **Promedio por día abierto, no suma.** La panadería cierra los miércoles en enero y febrero; sumar castigaría a los días con menos aperturas.
+- **Los 10 productos principales son una lista fija.** Si se recalculan con cada filtro, al elegir un mes cambia la lista y no se pueden comparar meses.
+- **Qué entra en cada página:** Sales Overview incluye todas las ventas salvo los códigos inválidos (COUPE y DIVERS son ventas reales). Production Planning y Product Performance usan solo productos. Cada página lo aclara en una nota al pie.
+- **La participación se calcula sobre el total de productos,** no solo sobre los 10 que muestra el gráfico. Si no, la baguette parecería casi la mitad de la venta (48%) cuando es un tercio (35%).
+- **El filtro por mes del plan de producción está en una página aparte,** porque en Power BI ese filtro cambia todos los gráficos de la página y el resto del análisis tiene que mostrar todo el período.
+- **Feriado contra día parecido:** comparo cada feriado con los días normales del mismo año, mes y día de la semana.
+
+## `07` Limitaciones
+
+- Venta no es demanda: lo que se agotó no aparece.
+- No hay costos ni datos de lo que sobró, así que el plan de producción es un promedio de lo vendido, sin margen de seguridad.
+- No se sabe en qué ciudad está la panadería. El pico de julio y agosto encaja con una zona turística, pero no se puede confirmar.
+- Solo 17 feriados con ventas en el período: el patrón de feriados es una tendencia, no una conclusión firme.
+- Octubre a diciembre solo tienen datos de 2021.
+- La hora de venta no es la hora de horneado.
+
+## `08` Cómo usé IA
+
+Usé Claude como revisor: le pedía que buscara errores, que verificara mis números por otro camino y que me diera el mejor argumento en contra de cada conclusión. También lo usé para tareas repetitivas del armado del tablero.
+
+## `09` Herramientas
+
+Power BI (Power Query y DAX).
+
+## `10` Próximos pasos
+
+- **Carga automática desde carpeta:** que cada archivo mensual nuevo se sume con solo actualizar.
+- **Plan semanal en Excel con Python:** cuánto preparar la semana que viene, listo para imprimir.
+- **Resumen mensual con Claude:** que las conclusiones se escriban con los números de cada mes.
+- **Alerta de caída de ventas** frente a la semana anterior.
