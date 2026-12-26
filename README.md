@@ -4,8 +4,7 @@
 
 Análisis de las ventas de una panadería francesa (2021–2022): cómo cambia la venta de los productos principales según el día de la semana, la época del año y los feriados, y cuánto convendría producir de cada uno.
 
-<!-- BORRADOR: reemplazar por la captura del tablero cuando esté cerrado -->
-![Tablero](dashboard.png)
+![Resumen de ventas](img/resumen-de-ventas.png)
 
 ## `01` El problema
 
@@ -32,7 +31,7 @@ Todo esto describe lo que se **vendió**, no lo que se **pidió**: si un product
 
 ## `04` Datos
 
-- **Ventas:** *French Bakery Daily Sales* (Kaggle), [enlace al dataset](https://www.kaggle.com/datasets/matthieugimbert/french-bakery-daily-sales). <!-- BORRADOR: confirmar autor y link --> Una fila por producto y ticket, del 2 de enero de 2021 al 30 de septiembre de 2022.
+- **Ventas:** *French Bakery Daily Sales*, de Matthieu Gimbert, en [Kaggle](https://www.kaggle.com/datasets/matthieugimbert/french-bakery-daily-sales). Una fila por producto y ticket, del 2 de enero de 2021 al 30 de septiembre de 2022.
 - **Feriados:** *Jours fériés en France*, zona Métropole, [data.gouv.fr](https://www.data.gouv.fr/fr/datasets/jours-feries-en-france/). Licence Ouverte.
 - 234.005 filas y 136.451 tickets. Comparé ambos números con los que informa Kaggle y coinciden.
 - El CSV de ventas no está en este repositorio por su licencia: se descarga desde el enlace.
@@ -43,9 +42,13 @@ Todo esto describe lo que se **vendió**, no lo que se **pidió**: si un product
 2. **Limpieza:** clasifiqué los registros en productos, servicios (COUPE, el corte del pan), códigos genéricos (DIVERS) y códigos inválidos, en lugar de borrarlos.
 3. **Análisis:** venta por día de la semana, mes, feriado y hora, con medidas en DAX (índices contra un día normal, promedio por día abierto).
 4. **Tablero:** un informe de 3 páginas con navegación propia, una página para cada uso:
-   - **Sales Overview** (gerencia): ingresos, unidades, tickets y ticket promedio.
-   - **Production Planning** (producción): cuánto preparar cada día del mes elegido y para qué hora.
-   - **Product Performance** (comercial): peso de cada producto, dependencia del domingo, ingresos y precios.
+   - **Resumen de ventas** (gerencia): ingresos, unidades, tickets y ticket promedio.
+   - **Plan de producción** (producción): cuánto preparar cada día del mes elegido y para qué hora.
+   - **Desempeño de productos** (comercial): peso de cada producto, dependencia del domingo, ingresos y precios.
+
+   ![Plan de producción](img/plan-de-produccion.png)
+
+   ![Desempeño de productos](img/desempeno-de-productos.png)
 5. **Revisión:** busqué el mejor argumento en contra de cada hallazgo y verifiqué los números con controles a mano.
 
 ## `06` Decisiones de análisis
@@ -53,8 +56,9 @@ Todo esto describe lo que se **vendió**, no lo que se **pidió**: si un product
 - **Las anulaciones se dejan (venta neta).** Hay 1.295 filas con cantidad negativa (0,6% de las unidades): son correcciones que se cargan en el ticket siguiente.
 - **Promedio por día abierto, no suma.** La panadería cierra los miércoles en enero y febrero; sumar castigaría a los días con menos aperturas.
 - **Los 10 productos principales son una lista fija.** Si se recalculan con cada filtro, al elegir un mes cambia la lista y no se pueden comparar meses.
-- **Qué entra en cada página:** Sales Overview incluye todas las ventas salvo los códigos inválidos (COUPE y DIVERS son ventas reales). Production Planning y Product Performance usan solo productos. Cada página lo aclara en una nota al pie.
+- **Qué entra en cada página:** Resumen de ventas incluye todas las ventas salvo los códigos inválidos (COUPE y DIVERS son ventas reales). Plan de producción y Desempeño de productos usan solo productos. Cada página lo aclara en una nota al pie.
 - **La participación se calcula sobre el total de productos,** no solo sobre los 10 que muestra el gráfico. Si no, la baguette parecería casi la mitad de la venta (48%) cuando es un tercio (35%).
+- **La tabla de ingresos muestra los 10 productos que más facturan,** no los 10 que más unidades venden. Así aparecen productos caros que venden pocas unidades, como el sandwich complet o el catering.
 - **El filtro por mes del plan de producción está en una página aparte,** porque en Power BI ese filtro cambia todos los gráficos de la página y el resto del análisis tiene que mostrar todo el período.
 - **Feriado contra día parecido:** comparo cada feriado con los días normales del mismo año, mes y día de la semana.
 
