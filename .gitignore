@@ -1,0 +1,4 @@
+*.csv
+*.pbix
+ventas_mensuales/
+__pycache__/
