@@ -1,6 +1,6 @@
 <img src="banner-panaderia.svg?v=1" alt="Cuánto vender, cuánto producir: ventas de una panadería" width="100%">
 
-![Power BI](https://img.shields.io/badge/Power%20BI-dashboard-2F4F46) ![DAX](https://img.shields.io/badge/DAX-medidas-2F4F46) ![Power Query](https://img.shields.io/badge/Power%20Query-limpieza-2F4F46) ![estado](https://img.shields.io/badge/estado-en%20curso-4B5563) [![portfolio](https://img.shields.io/badge/ver%20en%20el-portfolio-8FA89B)](https://soto-noelia.github.io/)
+![Power BI](https://img.shields.io/badge/Power%20BI-dashboard-2F4F46) ![DAX](https://img.shields.io/badge/DAX-medidas-2F4F46) ![Power Query](https://img.shields.io/badge/Power%20Query-limpieza-2F4F46) ![Python](https://img.shields.io/badge/Python-automatización-2F4F46) ![estado](https://img.shields.io/badge/estado-en%20curso-4B5563) [![portfolio](https://img.shields.io/badge/ver%20en%20el-portfolio-8FA89B)](https://soto-noelia.github.io/)
 
 Análisis de las ventas de una panadería francesa (2021–2022): cómo cambia la venta de los productos principales según el día de la semana, la época del año y los feriados, y cuánto convendría producir de cada uno.
 
@@ -49,7 +49,8 @@ Todo esto describe lo que se **vendió**, no lo que se **pidió**: si un product
    ![Plan de producción](img/plan-de-produccion.png)
 
    ![Desempeño de productos](img/desempeno-de-productos.png)
-5. **Revisión:** busqué el mejor argumento en contra de cada hallazgo y verifiqué los números con controles a mano.
+5. **Carga automática:** en una empresa las ventas llegan de a un archivo por mes. Para simularlo, partí el CSV de Kaggle en 21 archivos mensuales con [`partir_por_mes.py`](partir_por_mes.py) y conecté Power BI a la carpeta. Cuando llega un mes nuevo, alcanza con poner el archivo en la carpeta y tocar **Actualizar**: no hay que tocar Power Query. Lo probé sacando septiembre de 2022 (224.788 filas) y volviéndolo a poner (234.005).
+6. **Revisión:** busqué el mejor argumento en contra de cada hallazgo y verifiqué los números con controles a mano.
 
 ## `06` Decisiones de análisis
 
@@ -70,6 +71,7 @@ Todo esto describe lo que se **vendió**, no lo que se **pidió**: si un product
 - Solo 17 feriados con ventas en el período: el patrón de feriados es una tendencia, no una conclusión firme.
 - Octubre a diciembre solo tienen datos de 2021.
 - La hora de venta no es la hora de horneado.
+- La carga desde carpeta suma todos los archivos que haya en ella: una copia o un archivo duplicado inflarían los números sin aviso.
 
 ## `08` Cómo usé IA
 
@@ -77,11 +79,11 @@ Usé Claude como revisor: le pedía que buscara errores, que verificara mis núm
 
 ## `09` Herramientas
 
-Power BI (Power Query y DAX).
+Power BI (Power Query y DAX) · Python (biblioteca estándar: `csv`, `pathlib`) · Git y GitHub.
 
 ## `10` Próximos pasos
 
-- **Carga automática desde carpeta:** que cada archivo mensual nuevo se sume con solo actualizar.
+- **Filtro por nombre de archivo** en la carga desde carpeta, para que solo lea archivos `ventas_AAAA-MM.csv`.
 - **Plan semanal en Excel con Python:** cuánto preparar la semana que viene, listo para imprimir.
 - **Resumen mensual con Claude:** que las conclusiones se escriban con los números de cada mes.
 - **Alerta de caída de ventas** frente a la semana anterior.
