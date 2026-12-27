@@ -1,6 +1,6 @@
 <img src="banner-panaderia.svg?v=1" alt="Cuánto vender, cuánto producir: ventas de una panadería" width="100%">
 
-![Power BI](https://img.shields.io/badge/Power%20BI-dashboard-2F4F46) ![DAX](https://img.shields.io/badge/DAX-medidas-2F4F46) ![Power Query](https://img.shields.io/badge/Power%20Query-limpieza-2F4F46) ![Python](https://img.shields.io/badge/Python-automatización-2F4F46) ![estado](https://img.shields.io/badge/estado-en%20curso-4B5563) [![portfolio](https://img.shields.io/badge/ver%20en%20el-portfolio-8FA89B)](https://soto-noelia.github.io/)
+![Power BI](https://img.shields.io/badge/Power%20BI-dashboard-2F4F46) ![DAX](https://img.shields.io/badge/DAX-medidas-2F4F46) ![Power Query](https://img.shields.io/badge/Power%20Query-limpieza-2F4F46) ![Python](https://img.shields.io/badge/Python-automatización-2F4F46) ![estado](https://img.shields.io/badge/estado-terminado-4B5563) [![portfolio](https://img.shields.io/badge/ver%20en%20el-portfolio-8FA89B)](https://soto-noelia.github.io/)
 
 Análisis de las ventas de una panadería francesa (2021–2022): cómo cambia la venta de los productos principales según el día de la semana, la época del año y los feriados, y cuánto convendría producir de cada uno.
 
@@ -91,7 +91,7 @@ Usé Claude como revisor: le pedía que buscara errores, que verificara mis núm
 
 Power BI (Power Query y DAX) · Python (`pandas`, `openpyxl`, `csv`, `pathlib`) · Excel · Git y GitHub.
 
-## `10` Próximos pasos
+## `10` Ideas para seguir
 
-- **Resumen mensual con Claude:** que las conclusiones se escriban con los números de cada mes.
-- **Alerta de caída de ventas** frente a la semana anterior.
+- **Informe mensual con Claude:** calcular los números del mes y armar un prompt para que Claude escriba las conclusiones del tablero con datos actualizados, sin inventar causas.
+- **Alertas de caída de ventas:** comparar cada producto contra la semana anterior y contra la misma semana del año anterior, para no confundir el fin de la temporada alta con un problema.
