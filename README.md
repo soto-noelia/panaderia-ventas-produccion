@@ -50,7 +50,15 @@ Todo esto describe lo que se **vendió**, no lo que se **pidió**: si un product
 
    ![Desempeño de productos](img/desempeno-de-productos.png)
 5. **Carga automática:** en una empresa las ventas llegan de a un archivo por mes. Para simularlo, partí el CSV de Kaggle en 21 archivos mensuales con [`partir_por_mes.py`](partir_por_mes.py) y conecté Power BI a la carpeta. Cuando llega un mes nuevo, alcanza con poner el archivo en la carpeta y tocar **Actualizar**: no hay que tocar Power Query. Lo probé sacando septiembre de 2022 (224.788 filas) y volviéndolo a poner (234.005).
-6. **Revisión:** busqué el mejor argumento en contra de cada hallazgo y verifiqué los números con controles a mano.
+6. **Plan semanal en Excel:** [`plan_semanal.py`](plan_semanal.py) lee las ventas y arma un Excel para la semana siguiente a la última venta, con 3 hojas:
+   - **Plan:** unidades a preparar (piezas) de los 10 productos principales por día, redondeadas hacia arriba y con el día más fuerte resaltado. Viene configurada para imprimir en una hoja A4.
+   - **Registro:** una fila por día y producto para anotar al cierre cuánto se preparó, cuánto sobró y si se agotó. Es una tabla de Excel con nombre, para que más adelante Power BI la pueda leer.
+   - **Resumen semanal:** con fórmulas, muestra el % de sobrante y los días agotado de cada producto, y resalta lo que conviene subir o bajar.
+
+   Usa la misma regla que el tablero (promedio por día abierto, mismo mes y día de la semana) y lo controlé contra la matriz de Plan de producción: los números coinciden.
+
+   ![Plan semanal](img/plan-semanal.png)
+7. **Revisión:** busqué el mejor argumento en contra de cada hallazgo y verifiqué los números con controles a mano.
 
 ## `06` Decisiones de análisis
 
@@ -66,7 +74,9 @@ Todo esto describe lo que se **vendió**, no lo que se **pidió**: si un product
 ## `07` Limitaciones
 
 - Venta no es demanda: lo que se agotó no aparece.
-- No hay costos ni datos de lo que sobró, así que el plan de producción es un promedio de lo vendido, sin margen de seguridad.
+- No hay costos ni datos de lo que sobró, así que el plan de producción es un promedio de lo vendido, sin margen de seguridad. La hoja Registro del plan semanal es justamente para empezar a juntar esos datos.
+- El plan semanal se basa en 4 o 5 días de historia por columna (el mismo mes y día de la semana del año anterior): es poca base.
+- El Excel funciona en Excel de escritorio, Excel en la web y LibreOffice. Google Sheets lo abre, pero no conserva igual la tabla de Excel.
 - No se sabe en qué ciudad está la panadería. El pico de julio y agosto encaja con una zona turística, pero no se puede confirmar.
 - Solo 17 feriados con ventas en el período: el patrón de feriados es una tendencia, no una conclusión firme.
 - Octubre a diciembre solo tienen datos de 2021.
@@ -79,11 +89,12 @@ Usé Claude como revisor: le pedía que buscara errores, que verificara mis núm
 
 ## `09` Herramientas
 
-Power BI (Power Query y DAX) · Python (biblioteca estándar: `csv`, `pathlib`) · Git y GitHub.
+Power BI (Power Query y DAX) · Python (`pandas`, `openpyxl`, `csv`, `pathlib`) · Excel · Git y GitHub.
 
 ## `10` Próximos pasos
 
-- **Filtro por nombre de archivo** en la carga desde carpeta, para que solo lea archivos `ventas_AAAA-MM.csv`.
-- **Plan semanal en Excel con Python:** cuánto preparar la semana que viene, listo para imprimir.
+- **Filtro por nombre de archivo** en la carga desde carpeta de Power BI, para que solo lea archivos `ventas_AAAA-MM.csv` (el script del plan ya lo hace).
+- **Seguimiento del plan:** guardar cada semana el Excel completo en una carpeta y sumar una página al tablero que lea los registros y muestre sobrantes y faltantes semana a semana.
+- **Estimar cuándo se agota cada producto** a partir de la hora de la última venta en los tickets.
 - **Resumen mensual con Claude:** que las conclusiones se escriban con los números de cada mes.
 - **Alerta de caída de ventas** frente a la semana anterior.
