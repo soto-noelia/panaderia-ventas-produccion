@@ -93,8 +93,5 @@ Power BI (Power Query y DAX) · Python (`pandas`, `openpyxl`, `csv`, `pathlib`) 
 
 ## `10` Próximos pasos
 
-- **Filtro por nombre de archivo** en la carga desde carpeta de Power BI, para que solo lea archivos `ventas_AAAA-MM.csv` (el script del plan ya lo hace).
-- **Seguimiento del plan:** guardar cada semana el Excel completo en una carpeta y sumar una página al tablero que lea los registros y muestre sobrantes y faltantes semana a semana.
-- **Estimar cuándo se agota cada producto** a partir de la hora de la última venta en los tickets.
 - **Resumen mensual con Claude:** que las conclusiones se escriban con los números de cada mes.
 - **Alerta de caída de ventas** frente a la semana anterior.
